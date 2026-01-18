@@ -9,7 +9,7 @@ export const portfolioData = {
   // Personal Information
   name: "A.T.M. Abdullah Al Mamun",
   designation: "Frontend Web Developer",
-  photo: "/public/images/profile-photo.jpg",
+  photo: "/images/profile-photo.jpg",
   resumeUrl: "/resume.pdf",
 
   // Social Media Links
