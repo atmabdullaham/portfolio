@@ -102,7 +102,7 @@ const Hero = ({ name, designation, photo, resumeUrl, socialLinks }) => {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex items-center justify-center py-12 sm:py-16 md:py-20 px-4 overflow-hidden"
+      className="relative min-h-screen py-4 md:py-6 flex items-center justify-center px-4 overflow-hidden"
       aria-labelledby="hero-heading"
     >
       {/* Background gradient effects */}
@@ -253,7 +253,7 @@ const Hero = ({ name, designation, photo, resumeUrl, socialLinks }) => {
 
         {/* Scroll indicator */}
         <motion.div
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center gap-2"
+          className="absolute bottom-20 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center gap-2"
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.5, duration: 0.6 }}

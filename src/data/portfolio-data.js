@@ -194,7 +194,7 @@ export const portfolioData = {
   company: "Plateia Airosa Lda",
   role: "Full Stack Developer",
   startDate: "2025-11",
-  endDate: "Present",
+  endDate: "2026-01",
   description: "Developing and maintaining scalable full-stack web applications using React, Node.js, and modern UI frameworks. Responsible for implementing clean architecture, reusable components, and optimized API integrations. Collaborate closely with stakeholders to translate business requirements into production-ready solutions while ensuring performance, accessibility, and maintainable code standards."
 },
 {
