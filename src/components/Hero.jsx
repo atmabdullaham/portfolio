@@ -228,14 +228,21 @@ const Hero = ({ name, designation, photo, resumeUrl, socialLinks }) => {
               className="flex flex-col sm:flex-row gap-4 mt-2 w-full sm:w-auto"
               variants={itemVariants}
             >
-              {/* Resume Download Button - Disabled for now */}
+              {/* Resume Download Button */}
               <Button
                 size="lg"
-                disabled
-                className="text-base px-6 py-6 w-full sm:w-auto rounded-full font-medium bg-gradient-to-r from-cyan-500 to-teal-500 hover:from-cyan-600 hover:to-teal-600 shadow-lg shadow-cyan-500/25 hover:shadow-xl hover:shadow-cyan-500/30 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:ring-offset-2 focus:ring-offset-background disabled:opacity-70 disabled:cursor-not-allowed"
+                asChild
+                className="text-base px-6 py-6 w-full sm:w-auto rounded-full font-medium bg-gradient-to-r from-cyan-500 to-teal-500 hover:from-cyan-600 hover:to-teal-600 shadow-lg shadow-cyan-500/25 hover:shadow-xl hover:shadow-cyan-500/30 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:ring-offset-2 focus:ring-offset-background"
               >
-                <Download className="mr-2 h-5 w-5" aria-hidden="true" />
-                Resume Coming Soon
+                <a
+                  href="https://drive.google.com/file/d/13OHO4a57bee0_Oxrij1MOTvwiGHralu-/view"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Download resume (opens in new tab)"
+                >
+                  <Download className="mr-2 h-5 w-5" aria-hidden="true" />
+                  Download Resume
+                </a>
               </Button>
 
               {/* Contact Button */}
