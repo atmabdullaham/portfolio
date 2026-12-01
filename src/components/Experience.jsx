@@ -1,47 +1,32 @@
-import { Briefcase, Building2, Calendar, MapPin } from "lucide-react";
-import { motion } from "motion/react";
-import { Card, CardContent } from "./ui/card";
+import { ArrowUpRight, Briefcase, MapPin } from "lucide-react";
+import { motion as Motion } from "motion/react";
 
 /**
- * Experience Component
+ * Experience Component — Editorial Professional Journey Timeline
  *
- * Displays professional work experience with timeline design and animations.
- * Features:
- * - Conditionally renders only if experience data exists
- * - Sorts experience entries in reverse chronological order (most recent first)
- * - Timeline-style layout with connecting line
- * - Motion animations for engaging presentation
- * - Responsive layout that adapts to all screen sizes
- *
- * Requirements: 7.1, 7.2, 7.3
+ * Displays work experience in reverse chronological order along a clean
+ * architectural timeline with monospace date rails and editorial typography.
  */
 const Experience = ({ experience }) => {
-  // Conditional rendering: only render if experience data exists and is non-empty
   if (!experience || experience.length === 0) {
     return null;
   }
 
-  /**
-   * Sort experiences in reverse chronological order (most recent first)
-   * Handles "Present" as the most recent date
-   */
-  const sortedExperience = [...experience].sort((a, b) => {
-    // Handle "Present" as the most recent date
-    const endDateA = a.endDate === "Present" ? new Date() : new Date(a.endDate);
-    const endDateB = b.endDate === "Present" ? new Date() : new Date(b.endDate);
+  const parseYearMonth = (dateStr) => {
+    if (!dateStr || dateStr === "Present") return new Date();
+    const [year, month = "01"] = dateStr.split("-");
+    return new Date(Number(year), Number(month) - 1, 1);
+  };
 
-    // Sort in descending order (most recent first)
-    return endDateB - endDateA;
+  const sortedExperience = [...experience].sort((a, b) => {
+    const endDiff = parseYearMonth(b.endDate) - parseYearMonth(a.endDate);
+    if (endDiff !== 0) return endDiff;
+    return parseYearMonth(b.startDate) - parseYearMonth(a.startDate);
   });
 
-  /**
-   * Format date range for display
-   * Converts "2022-01" to "Jan 2022" and handles "Present"
-   */
   const formatDateRange = (startDate, endDate) => {
     const formatDate = (dateStr) => {
       if (dateStr === "Present") return "Present";
-
       const [year, month] = dateStr.split("-");
       const monthNames = [
         "Jan",
@@ -57,22 +42,23 @@ const Experience = ({ experience }) => {
         "Nov",
         "Dec",
       ];
-      return `${monthNames[parseInt(month) - 1]} ${year}`;
+      const idx = parseInt(month, 10) - 1;
+      return `${monthNames[idx] || ""} ${year}`.trim();
     };
 
-    return `${formatDate(startDate)} - ${formatDate(endDate)}`;
+    return `${formatDate(startDate)} — ${formatDate(endDate)}`;
   };
 
-  /**
-   * Calculate duration between dates
-   */
   const calculateDuration = (startDate, endDate) => {
-    const start = new Date(startDate);
-    const end = endDate === "Present" ? new Date() : new Date(endDate);
+    const start = parseYearMonth(startDate);
+    const end = parseYearMonth(endDate);
 
-    const months =
+    const months = Math.max(
+      1,
       (end.getFullYear() - start.getFullYear()) * 12 +
-      (end.getMonth() - start.getMonth());
+        (end.getMonth() - start.getMonth()) +
+        1
+    );
     const years = Math.floor(months / 12);
     const remainingMonths = months % 12;
 
@@ -81,199 +67,149 @@ const Experience = ({ experience }) => {
     return `${years} yr${years > 1 ? "s" : ""} ${remainingMonths} mo`;
   };
 
-  // Animation variants
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-        delayChildren: 0.1,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, x: -50 },
-    visible: {
-      opacity: 1,
-      x: 0,
-      transition: {
-        duration: 0.6,
-        ease: [0.25, 0.46, 0.45, 0.94],
-      },
-    },
-  };
-
   return (
     <section
       id="experience"
-      className="relative py-16 sm:py-20 md:py-24 px-4 overflow-hidden"
+      className="py-20 sm:py-28 px-4 border-b border-border/70"
+      aria-labelledby="experience-heading"
     >
-      {/* Background decorations */}
-      <div className="absolute inset-0 -z-10">
-        <div className="absolute top-1/3 right-0 w-96 h-96 bg-cyan-500/5 rounded-full blur-3xl" />
-        <div className="absolute bottom-1/3 left-0 w-72 h-72 bg-teal-500/5 rounded-full blur-3xl" />
-      </div>
-
-      <div className="container mx-auto max-w-5xl">
+      <div className="container mx-auto max-w-6xl">
         {/* Section Header */}
-        <motion.div
-          className="text-center mb-12 md:mb-16"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6 }}
-        >
-          <span className="inline-block px-4 py-1.5 mb-4 text-sm font-medium bg-primary/10 text-primary rounded-full">
-            Experience
-          </span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4">
-            Professional{" "}
-            <span className="bg-gradient-to-r from-cyan-400 to-teal-400 bg-clip-text text-transparent">
-              Journey
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 sm:mb-16">
+          <div>
+            <span className="editorial-kicker text-primary block mb-3">
+              02 / Professional Journey
             </span>
-          </h2>
-          <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto">
-            Building expertise through meaningful work experiences
+            <h2
+              id="experience-heading"
+              className="font-serif text-4xl sm:text-5xl md:text-6xl leading-[1.02] tracking-tight text-foreground font-normal"
+            >
+              Experience{" "}
+              <span className="italic text-primary">Timeline</span>
+            </h2>
+          </div>
+
+          <p className="text-muted-foreground max-w-md text-base leading-relaxed">
+            A chronological record of engineering roles, production platforms,
+            and collaborative product delivery.
           </p>
-        </motion.div>
+        </div>
 
-        {/* Experience Timeline */}
-        <motion.div
-          className="relative"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-        >
-          {/* Timeline line - hidden on mobile */}
-          <div className="hidden md:block absolute left-8 top-0 bottom-0 w-px bg-gradient-to-b from-cyan-500/50 via-teal-500/30 to-transparent" />
+        {/* Architectural Timeline */}
+        <div className="relative">
+          {/* Vertical Spine on md+ */}
+          <div
+            className="hidden md:block absolute left-[13.5rem] top-2 bottom-2 w-px bg-border"
+            aria-hidden="true"
+          />
 
-          {/* Experience Entries */}
-          <div className="space-y-6 md:space-y-8">
-            {sortedExperience.map((exp, index) => (
-              <motion.div
-                key={index}
-                variants={itemVariants}
-                className="relative"
-              >
-                {/* Timeline dot - hidden on mobile */}
-                <div className="hidden md:flex absolute left-8 -translate-x-1/2 w-4 h-4 rounded-full bg-gradient-to-r from-cyan-500 to-teal-500 shadow-lg shadow-cyan-500/30 z-10 items-center justify-center">
-                  <div className="w-2 h-2 rounded-full bg-background" />
-                </div>
+          <div className="space-y-10 sm:space-y-12">
+            {sortedExperience.map((exp, index) => {
+              const isCurrent = exp.endDate === "Present";
+              return (
+                <Motion.article
+                  key={`${exp.company}-${exp.startDate}-${index}`}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-60px" }}
+                  transition={{ duration: 0.5, delay: index * 0.08 }}
+                  className="grid grid-cols-1 md:grid-cols-[12rem_1fr] gap-4 md:gap-12 relative"
+                >
+                  {/* Left Date Rail */}
+                  <div className="md:text-right pt-1 space-y-1.5">
+                    <div className="font-mono text-xs uppercase tracking-[0.12em] text-foreground">
+                      {formatDateRange(exp.startDate, exp.endDate)}
+                    </div>
+                    <div className="inline-flex md:justify-end items-center gap-2 font-mono text-[11px] text-muted-foreground">
+                      <span>{calculateDuration(exp.startDate, exp.endDate)}</span>
+                      {exp.location && (
+                        <>
+                          <span>·</span>
+                          <span className="inline-flex items-center gap-1">
+                            <MapPin className="w-3 h-3 text-primary" aria-hidden="true" />
+                            {exp.location}
+                          </span>
+                        </>
+                      )}
+                    </div>
+                  </div>
 
-                {/* Current position indicator */}
-                {exp.endDate === "Present" && (
-                  <div className="hidden md:block absolute left-8 -translate-x-1/2 w-4 h-4 rounded-full bg-gradient-to-r from-cyan-500 to-teal-500 animate-ping z-0" />
-                )}
+                  {/* Timeline Node */}
+                  <div
+                    className="hidden md:flex absolute left-[13.5rem] top-2.5 -translate-x-1/2 items-center justify-center"
+                    aria-hidden="true"
+                  >
+                    <span
+                      className={`h-3 w-3 rounded-full border-2 ${
+                        isCurrent
+                          ? "bg-primary border-background ring-4 ring-primary/20"
+                          : "bg-background border-primary"
+                      }`}
+                    />
+                  </div>
 
-                {/* Card */}
-                <Card className="group md:ml-16 border-0 shadow-lg hover:shadow-xl transition-all duration-500 hover:-translate-y-1 overflow-hidden">
-                  {/* Gradient accent line */}
-                  <div className="h-1 bg-gradient-to-r from-cyan-500 to-teal-500" />
-
-                  <CardContent className="p-5 md:p-8">
-                    <div className="flex flex-col lg:flex-row lg:items-start gap-4 lg:gap-6">
-                      {/* Company Icon */}
-                      <div className="flex-shrink-0">
-                        <div className="w-14 h-14 md:w-16 md:h-16 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-teal-500/20 flex items-center justify-center group-hover:from-cyan-500/30 group-hover:to-teal-500/30 transition-colors">
-                          <Building2 className="w-7 h-7 md:w-8 md:h-8 text-cyan-500" />
-                        </div>
+                  {/* Right Editorial Content Card */}
+                  <div className="rounded-2xl border border-border/80 bg-card/70 hover:bg-card p-6 sm:p-8 transition-colors">
+                    <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
+                      <div>
+                        <h3 className="font-serif text-2xl sm:text-3xl text-foreground font-normal leading-tight">
+                          {exp.role}
+                        </h3>
+                        <p className="inline-flex items-center gap-2 text-sm sm:text-base text-primary font-medium mt-1">
+                          <Briefcase className="w-4 h-4" aria-hidden="true" />
+                          <span>{exp.company}</span>
+                        </p>
                       </div>
 
-                      {/* Content */}
-                      <div className="flex-grow">
-                        {/* Header */}
-                        <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-3">
-                          <div>
-                            <h3 className="text-xl md:text-2xl font-bold text-foreground group-hover:text-primary transition-colors">
-                              {exp.role}
-                            </h3>
-                            <p className="text-base md:text-lg font-medium text-muted-foreground flex items-center gap-2 mt-1">
-                              <Briefcase className="w-4 h-4" />
-                              {exp.company}
-                            </p>
-                          </div>
-
-                          {/* Badge for current position */}
-                          {exp.endDate === "Present" && (
-                            <span className="inline-flex items-center px-3 py-1 text-xs font-semibold bg-cyan-500/10 text-cyan-500 rounded-full border border-cyan-500/20 w-fit">
-                              <span className="w-2 h-2 rounded-full bg-cyan-500 mr-2 animate-pulse" />
-                              Current
-                            </span>
-                          )}
-                        </div>
-
-                        {/* Meta info */}
-                        <div className="flex flex-wrap items-center gap-4 mb-4 text-sm text-muted-foreground">
-                          <span className="flex items-center gap-1.5">
-                            <Calendar className="w-4 h-4 text-cyan-500/70" />
-                            {formatDateRange(exp.startDate, exp.endDate)}
+                      <div className="flex items-center gap-2">
+                        {isCurrent && (
+                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-mono text-[11px] uppercase tracking-[0.12em] bg-primary/15 text-primary border border-primary/30">
+                            <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
+                            Current
                           </span>
-                          <span className="hidden sm:inline text-border">
-                            •
-                          </span>
-                          <span className="px-2 py-0.5 bg-muted/50 rounded-md text-xs font-medium">
-                            {calculateDuration(exp.startDate, exp.endDate)}
-                          </span>
-                          {exp.location && (
-                            <>
-                              <span className="hidden sm:inline text-border">
-                                •
-                              </span>
-                              <span className="flex items-center gap-1.5">
-                                <MapPin className="w-4 h-4 text-cyan-500/70" />
-                                {exp.location}
-                              </span>
-                            </>
-                          )}
-                        </div>
-
-                        {/* Description */}
-                        {exp.description && (
-                          <p className="text-muted-foreground leading-relaxed">
-                            {exp.description}
-                          </p>
                         )}
-
-                        {/* Skills/Technologies used */}
-                        {exp.technologies && exp.technologies.length > 0 && (
-                          <div className="flex flex-wrap gap-2 mt-4">
-                            {exp.technologies.map((tech, techIndex) => (
-                              <span
-                                key={techIndex}
-                                className="px-3 py-1 text-xs font-medium bg-muted/50 text-muted-foreground rounded-full hover:bg-primary/10 hover:text-primary transition-colors"
-                              >
-                                {tech}
-                              </span>
-                            ))}
-                          </div>
-                        )}
+                        <span className="font-mono text-xs text-muted-foreground">
+                          0{index + 1}
+                        </span>
                       </div>
                     </div>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
 
-        {/* Bottom decoration */}
-        <motion.div
-          className="mt-12 md:mt-16 flex justify-center"
-          initial={{ opacity: 0, scale: 0.8 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-        >
-          <div className="flex items-center gap-3 px-6 py-3 rounded-full bg-muted/30 border border-border/50">
-            <div className="w-2 h-2 rounded-full bg-cyan-500 animate-pulse" />
-            <span className="text-sm text-muted-foreground">
-              Open to new opportunities
-            </span>
+                    {exp.description && (
+                      <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
+                        {exp.description}
+                      </p>
+                    )}
+
+                    {exp.technologies && exp.technologies.length > 0 && (
+                      <div className="flex flex-wrap gap-2 mt-5 pt-4 border-t border-border/60">
+                        {exp.technologies.map((tech, techIndex) => (
+                          <span
+                            key={techIndex}
+                            className="px-3 py-1 rounded-full font-mono text-[11px] bg-background border border-border/80 text-muted-foreground"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </Motion.article>
+              );
+            })}
           </div>
-        </motion.div>
+        </div>
+
+        {/* Bottom Editorial Status */}
+        <div className="mt-12 flex justify-start md:pl-[16.5rem]">
+          <a
+            href="#contact"
+            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground hover:text-primary transition-colors"
+          >
+            <span className="w-2 h-2 rounded-full bg-primary" />
+            <span>Open to new collaborations &amp; engineering roles</span>
+            <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+          </a>
+        </div>
       </div>
     </section>
   );

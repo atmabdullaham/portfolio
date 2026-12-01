@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f1116" />
+      <stop offset="100%" stop-color="#1d1a18" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#night)" />
+  <circle cx="240" cy="280" r="85" stroke="#e29e6d" stroke-opacity="0.5" stroke-width="1.5" />
+  <circle cx="400" cy="280" r="85" stroke="#f4f1ea" stroke-opacity="0.3" stroke-width="1.5" />
+  <circle cx="560" cy="280" r="85" stroke="#e29e6d" stroke-opacity="0.5" stroke-width="1.5" />
+  <line x1="155" y1="420" x2="645" y2="420" stroke="#f4f1ea" stroke-opacity="0.18" />
+  <text x="48" y="64" fill="#f4f1ea" fill-opacity="0.55" font-family="monospace" font-size="14" letter-spacing="4">COMMUNITY · OPEN SOURCE &amp; MENTORING</text>
+</svg>

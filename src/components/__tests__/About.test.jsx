@@ -1,64 +1,48 @@
-import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
-import About from '../About';
+import { render, screen } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+import About from "../About";
 
-describe('About Component', () => {
+describe("About Component", () => {
   const mockProps = {
-    journey: 'I started my programming journey 5 years ago.',
-    workPreferences: 'I thrive on building user-centric applications.',
-    hobbies: 'When I\'m not coding, you\'ll find me exploring the outdoors.'
+    journey: "I started my programming journey 5 years ago.",
+    workPreferences: "I thrive on building user-centric applications.",
+    hobbies: "When I'm not coding, you'll find me exploring the outdoors.",
+    pullQuote: "Quiet details build lasting software.",
   };
 
-  it('should render the About section with correct heading', () => {
+  it("should render editorial About heading and pull quote", () => {
     render(<About {...mockProps} />);
-    
-    expect(screen.getByText('About Me')).toBeInTheDocument();
-    expect(screen.getByText('Get to know me better')).toBeInTheDocument();
+
+    expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(
+      /About Me/i
+    );
+    expect(
+      screen.getByText(/Quiet details build lasting software/i)
+    ).toBeInTheDocument();
   });
 
-  it('should render all three subsections with headings', () => {
+  it("should render all three numbered editorial chapters", () => {
     render(<About {...mockProps} />);
-    
-    expect(screen.getByText('My Journey')).toBeInTheDocument();
-    expect(screen.getByText('What I Love to Work On')).toBeInTheDocument();
-    expect(screen.getByText('Beyond the Code')).toBeInTheDocument();
+
+    expect(screen.getByRole("heading", { name: "My Journey" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "Craft & Approach" })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "Beyond the Screen" })
+    ).toBeInTheDocument();
   });
 
-  it('should display journey content', () => {
+  it("should display journey, work preferences, and hobbies content", () => {
     render(<About {...mockProps} />);
-    
-    expect(screen.getByText(mockProps.journey)).toBeInTheDocument();
-  });
 
-  it('should display work preferences content', () => {
-    render(<About {...mockProps} />);
-    
-    expect(screen.getByText(mockProps.workPreferences)).toBeInTheDocument();
-  });
-
-  it('should display hobbies content', () => {
-    render(<About {...mockProps} />);
-    
-    expect(screen.getByText(mockProps.hobbies)).toBeInTheDocument();
-  });
-
-  it('should have proper section id for navigation', () => {
-    const { container } = render(<About {...mockProps} />);
-    
-    const section = container.querySelector('#about');
-    expect(section).toBeInTheDocument();
-  });
-
-  it('should render content in a structured layout', () => {
-    const { container } = render(<About {...mockProps} />);
-    
-    // Check that the component renders with proper structure
-    const section = container.querySelector('#about');
-    expect(section).toBeInTheDocument();
-    
-    // Verify all three content areas are present
     expect(screen.getByText(mockProps.journey)).toBeInTheDocument();
     expect(screen.getByText(mockProps.workPreferences)).toBeInTheDocument();
     expect(screen.getByText(mockProps.hobbies)).toBeInTheDocument();
+  });
+
+  it("should have proper section id for navigation", () => {
+    const { container } = render(<About {...mockProps} />);
+    expect(container.querySelector("section#about")).toBeInTheDocument();
   });
 });

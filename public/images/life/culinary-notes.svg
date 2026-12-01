@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <linearGradient id="warm" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1c1816" />
+      <stop offset="100%" stop-color="#35261e" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#warm)" />
+  <circle cx="400" cy="315" r="165" fill="#12100f" stroke="#e29e6d" stroke-opacity="0.45" stroke-width="2" />
+  <circle cx="400" cy="315" r="120" stroke="#f4f1ea" stroke-opacity="0.16" stroke-width="1" />
+  <path d="M335 190 Q355 145 335 105" stroke="#e29e6d" stroke-opacity="0.6" stroke-width="3" stroke-linecap="round" />
+  <path d="M400 180 Q420 135 400 95" stroke="#e29e6d" stroke-opacity="0.8" stroke-width="3" stroke-linecap="round" />
+  <path d="M465 190 Q485 145 465 105" stroke="#e29e6d" stroke-opacity="0.6" stroke-width="3" stroke-linecap="round" />
+  <text x="48" y="64" fill="#f4f1ea" fill-opacity="0.55" font-family="monospace" font-size="14" letter-spacing="4">WEEKEND TABLE · SLOW CRAFT</text>
+</svg>

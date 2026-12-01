@@ -5,6 +5,10 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --font-serif: "Instrument Serif", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -12,6 +16,7 @@
   --radius-2xl: calc(var(--radius) + 8px);
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
+
   --color-background: hsl(var(--background));
   --color-foreground: hsl(var(--foreground));
   --color-card: hsl(var(--card));
@@ -31,106 +36,70 @@
   --color-border: hsl(var(--border));
   --color-input: hsl(var(--input));
   --color-ring: hsl(var(--ring));
-  --color-chart-1: hsl(var(--chart-1));
-  --color-chart-2: hsl(var(--chart-2));
-  --color-chart-3: hsl(var(--chart-3));
-  --color-chart-4: hsl(var(--chart-4));
-  --color-chart-5: hsl(var(--chart-5));
-  --color-sidebar: hsl(var(--sidebar));
-  --color-sidebar-foreground: hsl(var(--sidebar-foreground));
-  --color-sidebar-primary: hsl(var(--sidebar-primary));
-  --color-sidebar-primary-foreground: hsl(var(--sidebar-primary-foreground));
-  --color-sidebar-accent: hsl(var(--sidebar-accent));
-  --color-sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
-  --color-sidebar-border: hsl(var(--sidebar-border));
-  --color-sidebar-ring: hsl(var(--sidebar-ring));
 }
 
 :root {
-  --radius: 0.625rem;
-  /* Professional Dark Theme with Cyan Accent */
-  --background: 222 47% 6%; /* #0a0f1a - Deep dark background */
-  --foreground: 210 40% 98%; /* #f8fafc - Light text */
-  --card: 222 47% 9%; /* #111827 - Card background */
-  --card-foreground: 210 40% 98%; /* #f8fafc - Card text */
-  --popover: 222 47% 9%; /* #111827 - Popover background */
-  --popover-foreground: 210 40% 98%; /* #f8fafc - Popover text */
-  --primary: 187 85% 53%; /* #22d3ee - Cyan accent */
-  --primary-foreground: 222 47% 6%; /* Dark text on primary */
-  --secondary: 215 28% 17%; /* #1e293b - Secondary background */
-  --secondary-foreground: 210 40% 98%; /* Light text */
-  --muted: 215 28% 17%; /* #1e293b - Muted background */
-  --muted-foreground: 215 20% 65%; /* #94a3b8 - Muted text */
-  --accent: 215 28% 17%; /* #1e293b - Accent background */
-  --accent-foreground: 210 40% 98%; /* Light text */
-  --destructive: 0 84% 60%; /* Red for destructive actions */
-  --destructive-foreground: 210 40% 98%;
-  --border: 215 28% 20%; /* #334155 - Border color */
-  --input: 215 28% 20%; /* #334155 - Input border */
-  --ring: 187 85% 53%; /* Cyan focus ring */
-  --chart-1: 187 85% 53%;
-  --chart-2: 160 60% 45%;
-  --chart-3: 30 80% 55%;
-  --chart-4: 280 65% 60%;
-  --chart-5: 340 75% 55%;
-  --sidebar: 222 47% 9%;
-  --sidebar-foreground: 210 40% 98%;
-  --sidebar-primary: 187 85% 53%;
-  --sidebar-primary-foreground: 222 47% 6%;
-  --sidebar-accent: 215 28% 17%;
-  --sidebar-accent-foreground: 210 40% 98%;
-  --sidebar-border: 215 28% 20%;
-  --sidebar-ring: 187 85% 53%;
+  --radius: 0.75rem;
+  /* Warm Ivory Editorial Light Theme */
+  --background: 40 30% 96%; /* #f8f6f1 */
+  --foreground: 24 10% 10%; /* #1c1917 */
+  --card: 40 25% 93%; /* #f1ede4 */
+  --card-foreground: 24 10% 10%;
+  --popover: 40 30% 96%;
+  --popover-foreground: 24 10% 10%;
+  --primary: 20 68% 48%; /* Terracotta / Warm Editorial Copper #ce5b27 */
+  --primary-foreground: 40 30% 98%;
+  --secondary: 36 18% 88%;
+  --secondary-foreground: 24 10% 14%;
+  --muted: 36 18% 89%;
+  --muted-foreground: 24 8% 42%;
+  --accent: 36 18% 88%;
+  --accent-foreground: 24 10% 12%;
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 40 30% 98%;
+  --border: 30 14% 83%;
+  --input: 30 14% 83%;
+  --ring: 20 68% 48%;
 }
 
 .dark {
-  /* Dark mode uses the same cyan theme */
-  --background: 222 47% 6%;
-  --foreground: 210 40% 98%;
-  --card: 222 47% 9%;
-  --card-foreground: 210 40% 98%;
-  --popover: 222 47% 9%;
-  --popover-foreground: 210 40% 98%;
-  --primary: 187 85% 53%;
-  --primary-foreground: 222 47% 6%;
-  --secondary: 215 28% 17%;
-  --secondary-foreground: 210 40% 98%;
-  --muted: 215 28% 17%;
-  --muted-foreground: 215 20% 65%;
-  --accent: 215 28% 17%;
-  --accent-foreground: 210 40% 98%;
-  --destructive: 0 84% 60%;
-  --destructive-foreground: 210 40% 98%;
-  --border: 215 28% 20%;
-  --input: 215 28% 20%;
-  --ring: 187 85% 53%;
-  --chart-1: 187 85% 53%;
-  --chart-2: 160 60% 45%;
-  --chart-3: 30 80% 55%;
-  --chart-4: 280 65% 60%;
-  --chart-5: 340 75% 55%;
-  --sidebar: 222 47% 9%;
-  --sidebar-foreground: 210 40% 98%;
-  --sidebar-primary: 187 85% 53%;
-  --sidebar-primary-foreground: 222 47% 6%;
-  --sidebar-accent: 215 28% 17%;
-  --sidebar-accent-foreground: 210 40% 98%;
-  --sidebar-border: 215 28% 20%;
-  --sidebar-ring: 187 85% 53%;
+  /* Obsidian & Warm Paper Editorial Dark Theme */
+  --background: 240 8% 5%; /* #0c0c0e */
+  --foreground: 40 24% 94%; /* #f4f1ea */
+  --card: 240 7% 8%; /* #131316 */
+  --card-foreground: 40 24% 94%;
+  --popover: 240 7% 8%;
+  --popover-foreground: 40 24% 94%;
+  --primary: 26 68% 66%; /* Warm Amber-Copper #e29e6d */
+  --primary-foreground: 240 8% 6%;
+  --secondary: 240 5% 13%;
+  --secondary-foreground: 40 24% 94%;
+  --muted: 240 5% 13%;
+  --muted-foreground: 35 8% 62%; /* #a5a097 */
+  --accent: 240 5% 15%;
+  --accent-foreground: 40 24% 94%;
+  --destructive: 0 75% 58%;
+  --destructive-foreground: 40 24% 94%;
+  --border: 240 5% 17%; /* Subtle hairline */
+  --input: 240 5% 17%;
+  --ring: 26 68% 66%;
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
+
   html {
     scroll-behavior: smooth;
-  }
-  body {
-    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
   }
 
-  /* Screen reader only utility class */
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary/20 selection:text-foreground;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
   .sr-only {
     position: absolute;
     width: 1px;
@@ -143,7 +112,6 @@
     border: 0;
   }
 
-  /* Focus visible styles for better keyboard navigation */
   .focus\:not-sr-only:focus {
     position: static;
     width: auto;
@@ -155,7 +123,6 @@
     white-space: normal;
   }
 
-  /* Enhanced focus styles for interactive elements */
   button:focus-visible,
   a:focus-visible,
   input:focus-visible,
@@ -164,4 +131,20 @@
     outline: 2px solid hsl(var(--ring));
     outline-offset: 2px;
   }
+}
+
+/* Editorial subtle paper grain overlay */
+.editorial-grain {
+  background-image: radial-gradient(
+    hsl(var(--foreground) / 0.04) 1px,
+    transparent 0
+  );
+  background-size: 24px 24px;
+}
+
+.editorial-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }

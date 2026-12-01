@@ -1,100 +1,53 @@
-import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
-import Skills from '../Skills';
+import { render, screen } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+import Skills from "../Skills";
 
-describe('Skills Component', () => {
+describe("Skills Component", () => {
   const mockSkills = [
-    { name: 'React', category: 'frontend', icon: 'react' },
-    { name: 'JavaScript', category: 'frontend', icon: 'javascript' },
-    { name: 'Node.js', category: 'backend', icon: 'nodejs' },
-    { name: 'Express', category: 'backend', icon: 'express' },
-    { name: 'Git', category: 'tools', icon: 'git' },
-    { name: 'Docker', category: 'tools', icon: 'docker' },
+    { name: "React", category: "frontend", icon: "react" },
+    { name: "JavaScript", category: "frontend", icon: "javascript" },
+    { name: "Node.js", category: "backend", icon: "nodejs" },
+    { name: "Express", category: "backend", icon: "express" },
+    { name: "Git", category: "tools", icon: "git" },
+    { name: "Docker", category: "tools", icon: "docker" },
   ];
 
-  it('should render the section header', () => {
+  it("should render the Bento Grid Skills heading", () => {
     render(<Skills skills={mockSkills} />);
-    
-    expect(screen.getByText('Skills & Technologies')).toBeInTheDocument();
-    expect(screen.getByText('My technical toolkit')).toBeInTheDocument();
+
+    expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(
+      /Skills & Toolkit/i
+    );
   });
 
-  it('should render all skills as badges', () => {
+  it("should render all skills inside Bento tiles", () => {
     render(<Skills skills={mockSkills} />);
-    
-    // Check that all skill names are present
-    mockSkills.forEach(skill => {
+
+    mockSkills.forEach((skill) => {
       expect(screen.getByText(skill.name)).toBeInTheDocument();
     });
-    
-    // Check that badges are rendered with correct test id
-    const badges = screen.getAllByTestId('skill-badge');
+
+    const badges = screen.getAllByTestId("skill-badge");
     expect(badges).toHaveLength(mockSkills.length);
   });
 
-  it('should group skills by category', () => {
+  it("should group skills by category and omit empty categories", () => {
     render(<Skills skills={mockSkills} />);
-    
-    // Check that category headers are rendered
-    expect(screen.getByText('Frontend')).toBeInTheDocument();
-    expect(screen.getByText('Backend')).toBeInTheDocument();
-    expect(screen.getByText('Tools')).toBeInTheDocument();
+
+    expect(screen.getByText("Frontend Architecture")).toBeInTheDocument();
+    expect(screen.getByText("Backend & Data")).toBeInTheDocument();
+    expect(screen.getByText("Workflow & Tooling")).toBeInTheDocument();
+    expect(screen.queryByText("Additional Craft")).not.toBeInTheDocument();
   });
 
-  it('should not render empty categories', () => {
-    const skillsWithoutOther = [
-      { name: 'React', category: 'frontend', icon: 'react' },
-      { name: 'Node.js', category: 'backend', icon: 'nodejs' },
-    ];
-    
-    render(<Skills skills={skillsWithoutOther} />);
-    
-    // "Other" category should not be rendered since there are no skills in it
-    expect(screen.queryByText('Other')).not.toBeInTheDocument();
+  it("should not render when skills array is empty", () => {
+    const { container } = render(<Skills skills={[]} />);
+    expect(container.firstChild).toBeNull();
   });
 
-  it('should render skills within their correct categories', () => {
-    render(<Skills skills={mockSkills} />);
-    
-    // Get the container
-    const container = screen.getByText('Frontend').closest('div').parentElement;
-    
-    // Check that frontend skills are in the frontend section
-    expect(container).toHaveTextContent('React');
-    expect(container).toHaveTextContent('JavaScript');
-  });
-
-  it('should handle empty skills array', () => {
-    render(<Skills skills={[]} />);
-    
-    // Section header should still render
-    expect(screen.getByText('Skills & Technologies')).toBeInTheDocument();
-    
-    // No category headers should be rendered
-    expect(screen.queryByText('Frontend')).not.toBeInTheDocument();
-    expect(screen.queryByText('Backend')).not.toBeInTheDocument();
-    expect(screen.queryByText('Tools')).not.toBeInTheDocument();
-    expect(screen.queryByText('Other')).not.toBeInTheDocument();
-  });
-
-  it('should have responsive grid classes', () => {
+  it("should use 12-column Bento grid classes", () => {
     const { container } = render(<Skills skills={mockSkills} />);
-    
-    // Find the grid container
-    const gridContainer = container.querySelector('.grid');
-    
-    expect(gridContainer).toHaveClass('grid-cols-1'); // Mobile: 1 column
-    expect(gridContainer).toHaveClass('md:grid-cols-2'); // Tablet: 2 columns
-    expect(gridContainer).toHaveClass('lg:grid-cols-4'); // Desktop: 4 columns
-  });
-
-  it('should render category icons', () => {
-    const { container } = render(<Skills skills={mockSkills} />);
-    
-    // Check that SVG icons are rendered (Lucide icons render as SVG)
-    const icons = container.querySelectorAll('svg');
-    
-    // Should have at least one icon per visible category
-    expect(icons.length).toBeGreaterThanOrEqual(3); // Frontend, Backend, Tools
+    const bentoGrid = container.querySelector(".grid.grid-cols-1.lg\\:grid-cols-12");
+    expect(bentoGrid).toBeInTheDocument();
   });
 });

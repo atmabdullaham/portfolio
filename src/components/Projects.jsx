@@ -1,102 +1,72 @@
-import { motion } from "motion/react";
+import { motion as Motion } from "motion/react";
 import ProjectCard from "./ProjectCard";
 
 /**
- * Projects Component
- *
- * Displays a grid of project cards showcasing the developer's work.
- * Uses responsive grid layout that adapts to different screen sizes.
- * Features motion animations for professional appearance.
- *
- * @param {Object} props - Component props
- * @param {Array} props.projects - Array of project objects
- *
- * Requirements: 8.1, 8.4
+ * Projects Component — Asymmetric Bento Grid Showcase
  */
 const Projects = ({ projects }) => {
-  // Animation variants
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.15,
-        delayChildren: 0.1,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 40, scale: 0.95 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      scale: 1,
-      transition: {
-        duration: 0.5,
-        ease: [0.25, 0.46, 0.45, 0.94],
-      },
-    },
-  };
+  if (!projects || projects.length === 0) {
+    return null;
+  }
 
   return (
     <section
       id="projects"
-      className="relative py-16 sm:py-20 md:py-24 px-4 overflow-hidden"
+      className="py-20 sm:py-28 px-4 border-b border-border/70"
       aria-labelledby="projects-heading"
     >
-      {/* Background decorations */}
-      <div className="absolute inset-0 -z-10">
-        <div className="absolute top-1/4 left-0 w-96 h-96 bg-cyan-500/5 rounded-full blur-3xl" />
-        <div className="absolute bottom-1/4 right-0 w-72 h-72 bg-teal-500/5 rounded-full blur-3xl" />
-      </div>
-
       <div className="container mx-auto max-w-6xl">
-        {/* Section Header */}
-        <motion.div
-          className="text-center mb-12 md:mb-16"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6 }}
-        >
-          <span className="inline-block px-4 py-1.5 mb-4 text-sm font-medium bg-primary/10 text-primary rounded-full">
-            Portfolio
-          </span>
-          <h2
-            id="projects-heading"
-            className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4"
-          >
-            Featured{" "}
-            <span className="bg-gradient-to-r from-cyan-400 to-teal-400 bg-clip-text text-transparent">
-              Projects
+        {/* Editorial Section Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 sm:mb-16">
+          <div>
+            <span className="editorial-kicker text-primary block mb-3">
+              03 / Selected Work
             </span>
-          </h2>
-          <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto">
-            Showcasing my latest work and creative solutions
-          </p>
-        </motion.div>
+            <h2
+              id="projects-heading"
+              className="font-serif text-4xl sm:text-5xl md:text-6xl leading-[1.02] tracking-tight text-foreground font-normal"
+            >
+              Featured <span className="italic text-primary">Projects</span>
+            </h2>
+          </div>
 
-        {/* Projects Grid */}
-        <motion.div
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8"
+          <p className="text-muted-foreground max-w-md text-base leading-relaxed">
+            Production full-stack builds presented in a modular Bento layout—click
+            any case study to inspect challenges and architecture.
+          </p>
+        </div>
+
+        {/* Asymmetric Bento Grid */}
+        <div
+          className="grid grid-cols-1 lg:grid-cols-12 gap-6"
           role="list"
           aria-label="Portfolio projects"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-50px" }}
         >
-          {projects.map((project, index) => (
-            <motion.div
-              key={project.id}
-              role="listitem"
-              variants={itemVariants}
-            >
-              <ProjectCard project={project} index={index} />
-            </motion.div>
-          ))}
-        </motion.div>
+          {projects.map((project, index) => {
+            const isFeatured = index === 0;
+            const bentoPlacement = isFeatured
+              ? "lg:col-span-7 lg:row-span-2"
+              : "lg:col-span-5";
+
+            return (
+              <Motion.div
+                key={project.id}
+                role="listitem"
+                className={bentoPlacement}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ duration: 0.5, delay: index * 0.08 }}
+              >
+                <ProjectCard
+                  project={project}
+                  index={index}
+                  featured={isFeatured}
+                />
+              </Motion.div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

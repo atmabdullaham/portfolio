@@ -1,4 +1,4 @@
-import { Menu } from "lucide-react";
+import { Menu, Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Button } from "./ui/button";
 import {
@@ -10,45 +10,46 @@ import {
 } from "./ui/sheet";
 
 /**
- * Navbar Component
+ * Navbar Component — Minimalist Editorial Navigation
  *
- * Provides navigation to all sections of the portfolio.
  * Features:
- * - Desktop: Horizontal navigation bar
- * - Mobile: Hamburger menu with slide-out drawer
- * - Smooth scroll functionality for anchor links
- * - Scroll-based background transition
- * - Cyan/Teal theme styling
- *
- * Requirements: 1.1, 1.2, 1.3, 1.4, 1.5
+ * - Clean hairline editorial top bar with restrained typography
+ * - Desktop: Horizontal anchor links + subtle Light/Dark editorial switch
+ * - Mobile: Hamburger trigger opening minimal drawer
  */
 const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isDark, setIsDark] = useState(() => {
+    if (typeof document === "undefined") return true;
+    return document.documentElement.classList.contains("dark");
+  });
 
-  // Track scroll position for navbar styling
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
     };
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Navigation links to all major sections
+  const toggleTheme = () => {
+    const root = document.documentElement;
+    const nextIsDark = !isDark;
+    root.classList.toggle("dark", nextIsDark);
+    setIsDark(nextIsDark);
+  };
+
   const navLinks = [
     { name: "Home", href: "#hero" },
     { name: "About", href: "#about" },
-    { name: "Skills", href: "#skills" },
-    { name: "Education", href: "#education" },
-    { name: "Experience", href: "#experience" },
+    { name: "Journey", href: "#experience" },
     { name: "Projects", href: "#projects" },
+    { name: "Skills", href: "#skills" },
+    { name: "Life", href: "#life" },
     { name: "Contact", href: "#contact" },
   ];
 
-  /**
-   * Smooth scroll to section
-   */
   const scrollToSection = (e, href) => {
     e.preventDefault();
     const targetId = href.substring(1);
@@ -65,108 +66,101 @@ const Navbar = () => {
     <nav
       className={`sticky top-0 z-50 w-full transition-all duration-300 ${
         isScrolled
-          ? "bg-background/90 backdrop-blur-lg border-b border-border shadow-lg shadow-black/5"
-          : "bg-transparent"
+          ? "bg-background/85 backdrop-blur-md border-b border-border/80"
+          : "bg-transparent border-b border-transparent"
       }`}
       role="navigation"
       aria-label="Main navigation"
     >
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between">
-          {/* Logo/Brand */}
-          <div className="flex-shrink-0">
-            <a
-              href="#hero"
-              onClick={(e) => scrollToSection(e, "#hero")}
-              className="group flex items-center gap-1 focus:outline-none focus:ring-2 focus:ring-primary/50 rounded-md px-2 py-1"
-              aria-label="Go to top of page"
-            >
-              {/* Code bracket logo */}
-              <span className="text-cyan-400 font-mono text-lg sm:text-xl font-bold group-hover:text-cyan-300 transition-colors">
-                &lt;
-              </span>
-              <span className="text-lg sm:text-xl font-bold bg-gradient-to-r from-cyan-400 to-teal-400 bg-clip-text text-transparent group-hover:from-cyan-300 group-hover:to-teal-300 transition-all duration-300">
-                ATM Abdullah
-              </span>
-              <span className="text-teal-400 font-mono text-lg sm:text-xl font-bold group-hover:text-teal-300 transition-colors">
-                /&gt;
-              </span>
-            </a>
-          </div>
+          {/* Personal Brand Wordmark */}
+          <a
+            href="#hero"
+            onClick={(e) => scrollToSection(e, "#hero")}
+            className="group inline-flex items-baseline gap-2.5 focus:outline-none focus:ring-2 focus:ring-ring rounded-sm py-1"
+            aria-label="ATM Abdullah — Go to top"
+          >
+            <span className="font-serif text-2xl tracking-tight text-foreground group-hover:text-primary transition-colors">
+              ATM Abdullah
+            </span>
+            <span className="hidden sm:inline font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
+              / Ed. 26
+            </span>
+          </a>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:block">
-            <ul className="flex items-center space-x-1" role="menubar">
+          {/* Minimalist Desktop Navigation */}
+          <div className="hidden md:flex items-center gap-6 lg:gap-7">
+            <div className="flex items-center gap-5 lg:gap-6">
               {navLinks.map((link) => (
-                <li key={link.name} role="none">
-                  <a
-                    href={link.href}
-                    onClick={(e) => scrollToSection(e, link.href)}
-                    className="px-3 py-2 rounded-lg text-sm font-medium text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary/50"
-                    role="menuitem"
-                    aria-label={`Navigate to ${link.name} section`}
-                  >
-                    {link.name}
-                  </a>
-                </li>
+                <a
+                  key={link.name}
+                  href={link.href}
+                  onClick={(e) => scrollToSection(e, link.href)}
+                  className="text-xs font-mono uppercase tracking-[0.14em] text-muted-foreground hover:text-foreground transition-colors relative py-1 after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-px after:w-0 after:bg-primary hover:after:w-full after:transition-all after:duration-300"
+                >
+                  {link.name}
+                </a>
               ))}
-            </ul>
+            </div>
+
+            <div className="h-4 w-px bg-border" aria-hidden="true" />
+
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={isDark ? "Switch to light editorial theme" : "Switch to dark editorial theme"}
+              className="p-2 rounded-full border border-border/80 text-muted-foreground hover:text-foreground hover:border-foreground/40 transition-colors"
+            >
+              {isDark ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
+            </button>
           </div>
 
-          {/* Mobile Menu Button */}
-          <div className="md:hidden">
+          {/* Mobile Controls */}
+          <div className="flex items-center gap-2 md:hidden">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={isDark ? "Switch to light editorial theme" : "Switch to dark editorial theme"}
+              className="p-2 rounded-full border border-border/80 text-muted-foreground hover:text-foreground transition-colors"
+            >
+              {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            </button>
+
             <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
               <SheetTrigger asChild>
                 <Button
                   variant="ghost"
                   size="icon"
                   aria-label="Open navigation menu"
-                  aria-expanded={isMobileMenuOpen}
-                  aria-controls="mobile-navigation"
-                  className="text-foreground hover:text-primary hover:bg-primary/10 focus:outline-none focus:ring-2 focus:ring-primary/50"
+                  className="text-foreground hover:bg-accent"
                 >
-                  <Menu className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true" />
+                  <Menu className="h-5 w-5" />
                 </Button>
               </SheetTrigger>
               <SheetContent
                 side="right"
-                className="w-[280px] sm:w-[320px] bg-background/95 backdrop-blur-xl border-l border-border"
-                id="mobile-navigation"
-                aria-label="Mobile navigation menu"
+                className="w-[280px] sm:w-[320px] bg-background border-l border-border"
               >
-                <SheetHeader>
-                  <SheetTitle className="flex items-center gap-1">
-                    <span className="text-cyan-400 font-mono text-lg font-bold">
-                      &lt;
-                    </span>
-                    <span className="bg-gradient-to-r from-cyan-400 to-teal-400 bg-clip-text text-transparent font-bold">
-                      ATM
-                    </span>
-                    <span className="text-teal-400 font-mono text-lg font-bold">
-                      /&gt;
-                    </span>
+                <SheetHeader className="border-b border-border pb-4">
+                  <SheetTitle className="text-left font-serif text-2xl font-normal text-foreground">
+                    Index
                   </SheetTitle>
                 </SheetHeader>
-                <nav
-                  className="mt-8"
-                  role="navigation"
-                  aria-label="Mobile navigation"
-                >
-                  <ul className="flex flex-col space-y-2" role="menu">
-                    {navLinks.map((link) => (
-                      <li key={link.name} role="none">
-                        <a
-                          href={link.href}
-                          onClick={(e) => scrollToSection(e, link.href)}
-                          className="px-4 py-3 rounded-xl text-base font-medium text-foreground hover:text-primary hover:bg-primary/10 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary/50 block"
-                          role="menuitem"
-                          aria-label={`Navigate to ${link.name} section`}
-                        >
-                          {link.name}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
+                <nav className="flex flex-col mt-6 divide-y divide-border/60" aria-label="Mobile navigation">
+                  {navLinks.map((link, idx) => (
+                    <a
+                      key={link.name}
+                      href={link.href}
+                      onClick={(e) => scrollToSection(e, link.href)}
+                      className="flex items-center justify-between py-3.5 text-sm font-mono uppercase tracking-[0.14em] text-muted-foreground hover:text-foreground transition-colors"
+                    >
+                      <span>{link.name}</span>
+                      <span className="text-xs text-primary/80">
+                        0{idx + 1}
+                      </span>
+                    </a>
+                  ))}
                 </nav>
               </SheetContent>
             </Sheet>

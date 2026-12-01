@@ -76,10 +76,10 @@ describe('Hero Component', () => {
   it('should render all social media links', () => {
     render(<Hero {...mockProps} />);
     
-    const githubLink = screen.getByRole('link', { name: /visit github profile/i });
-    const linkedinLink = screen.getByRole('link', { name: /visit linkedin profile/i });
-    const twitterLink = screen.getByRole('link', { name: /visit twitter profile/i });
-    const facebookLink = screen.getByRole('link', { name: /visit facebook profile/i });
+    const githubLink = screen.getByRole('link', { name: /visit .*github profile/i });
+    const linkedinLink = screen.getByRole('link', { name: /visit .*linkedin profile/i });
+    const twitterLink = screen.getByRole('link', { name: /visit .*twitter profile/i });
+    const facebookLink = screen.getByRole('link', { name: /visit .*facebook profile/i });
     
     expect(githubLink).toBeInTheDocument();
     expect(linkedinLink).toBeInTheDocument();
@@ -90,7 +90,7 @@ describe('Hero Component', () => {
   it('should render social links with correct URLs and target="_blank"', () => {
     render(<Hero {...mockProps} />);
     
-    const githubLink = screen.getByRole('link', { name: /visit github profile/i });
+    const githubLink = screen.getByRole('link', { name: /visit .*github profile/i });
     expect(githubLink).toHaveAttribute('href', 'https://github.com/johndoe');
     expect(githubLink).toHaveAttribute('target', '_blank');
     expect(githubLink).toHaveAttribute('rel', 'noopener noreferrer');
